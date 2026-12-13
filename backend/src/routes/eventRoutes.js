@@ -1,0 +1,15 @@
+import { Router } from 'express';
+import { listEvents, searchEvents, getEvent, createEvent, updateEvent, deleteEvent, addSeats } from '../controllers/eventController.js';
+import { bookTickets } from '../controllers/bookingController.js';
+import { protect, adminOnly } from '../middleware/auth.js';
+import { asyncHandler } from '../utils/asyncHandler.js';
+const router = Router();
+router.get('/search', asyncHandler(searchEvents));
+router.get('/', asyncHandler(listEvents));
+router.get('/:id', asyncHandler(getEvent));
+router.post('/', protect, adminOnly, asyncHandler(createEvent));
+router.put('/:id', protect, adminOnly, asyncHandler(updateEvent));
+router.delete('/:id', protect, adminOnly, asyncHandler(deleteEvent));
+router.post('/:id/add-seats', protect, adminOnly, asyncHandler(addSeats));
+router.post('/:id/book', protect, asyncHandler(bookTickets));
+export default router;

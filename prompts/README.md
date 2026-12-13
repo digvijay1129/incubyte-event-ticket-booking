@@ -1,0 +1,1 @@
+Place the complete, original, unedited exports of every AI conversation used for this assessment in this directory. The assessment explicitly disallows summaries or edited conversation history. This placeholder is not a substitute for the required exports.
